@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add product</title>
+<link rel="stylesheet" href="style.css">
+<style>main{padding-top:32px} select{display:block;width:100%;padding:12px;font:inherit}</style>
+</head>
+<body>
+<main>
+  <form id="login">
+    <h2>Admin login</h2>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <button class="btn">Log in</button>
+  </form>
+  <form id="add" hidden>
+    <h2>Add product</h2>
+    <label>Name<input name="name" required></label>
+    <label>Category<select name="category"><option>Rings</option><option>Earrings</option><option>Necklaces</option><option>Bangles</option></select></label>
+    <label>Price (₹)<input name="price" type="number" min="0" required></label>
+    <label>Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <button class="btn">Add product</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+const login = document.getElementById("login");
+const add = document.getElementById("add");
+const say = (text) => (document.getElementById("status").textContent = text);
+
+login.onsubmit = async (e) => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword(Object.fromEntries(new FormData(login)));
+  if (error) return say("Login failed: " + error.message);
+  login.hidden = true;
+  add.hidden = false;
+  say("");
+};
+
+add.onsubmit = async (e) => {
+  e.preventDefault();
+  const button = add.querySelector("button");
+  const data = new FormData(add);
+  const photo = data.get("photo");
+  if (photo.size > 2 * 1024 * 1024) return say("Photo is over 2 MB. Choose a smaller one.");
+  button.disabled = true;
+  say("Uploading…");
+  const path = Date.now() + "." + photo.name.split(".").pop().toLowerCase();
+  const bucket = db.storage.from("products");
+  let { error } = await bucket.upload(path, photo);
+  if (!error) {
+    ({ error } = await db.from("products").insert({
+      name: data.get("name"),
+      category: data.get("category"),
+      price: Number(data.get("price")),
+      image_url: bucket.getPublicUrl(path).data.publicUrl,
+    }));
+  }
+  button.disabled = false;
+  if (error) return say("Not added: " + error.message);
+  say("Product added.");
+  add.reset();
+};
+</script>
+</body>
+</html>
