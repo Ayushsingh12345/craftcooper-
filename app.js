@@ -39,7 +39,7 @@ function show(category) {
 async function load() {
   if (db) {
     const { data, error } = await db.from("products").select("*").order("created_at", { ascending: false });
-    if (error) return ($("grid").textContent = "Could not load pieces. Please refresh the page.");
+    if (error) return ($("grid").textContent = "Error: " + error.message);
     products = data;
   } else products = demo;
   new Set(["All", ...products.map((p) => p.category)]).forEach((c) => {
