@@ -48,7 +48,7 @@ add.onsubmit = async (e) => {
   const button = add.querySelector("button");
   const data = new FormData(add);
   const photo = data.get("photo");
-  if (photo.size > 2 * 1024 * 1024) return say("Photo is over 2 MB. Choose a smaller one.");
+ if (photo.size > 10 * 1024 * 1024) return say("Photo is over 20 MB. Choose a smaller one.");
   button.disabled = true;
   say("Uploading…");
   const path = Date.now() + "." + photo.name.split(".").pop().toLowerCase();
