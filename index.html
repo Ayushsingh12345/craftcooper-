@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aabha Jewels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="#">Aabha Jewels</a><nav><a href="#shop">Collection</a><a href="#enquire">Enquire</a></nav></header>
+
+<section class="hero">
+  <h1>Jewellery for the days you will remember</h1>
+  <p>Rings, earrings, necklaces and bangles. Choose a piece and ask us about it.</p>
+  <a class="btn" href="#shop">See the collection</a>
+</section>
+
+<main>
+  <section id="shop">
+    <h2>Collection</h2>
+    <div id="filters"></div>
+    <div id="grid" aria-live="polite">Loading pieces…</div>
+  </section>
+
+  <section id="enquire">
+    <h2>Ask about a piece</h2>
+    <form id="form">
+      <label>Name<input name="name" required maxlength="80"></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}"></label>
+      <label>Message<textarea name="message" rows="4" required maxlength="500"></textarea></label>
+      <button class="btn">Send enquiry</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
