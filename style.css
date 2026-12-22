@@ -25,7 +25,4 @@ h2 { font-size:2rem; margin-bottom:20px; }
 form { display:grid; gap:16px; max-width:480px; padding-bottom:80px; }
 input,textarea { display:block; width:100%; padding:12px; border:1px solid #b8c4c1; font:inherit; }
 :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-.hero {
-  background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
-              url("banner.jpg") center / cover;
-}
+
